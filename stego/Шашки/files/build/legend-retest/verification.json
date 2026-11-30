@@ -1,0 +1,24 @@
+{
+  "sha256": {
+    "Легенда.txt": "3ad66aa1424ab20e01920155157a0cd94aa124ec87083d75522dbc8521a90f0c",
+    "Перевал-06.mp4": "d2d14b4741a1d4cc59e26386258fcb1e579f7de38229459078b403de7e068759"
+  },
+  "blind_trials": [
+    {
+      "trial": "a",
+      "start": "2026-11-30T13:36:01.1236740Z",
+      "submitted": "2026-11-30T13:45:37.718261Z",
+      "seconds": 576.594587,
+      "verified_episodes": 6,
+      "first_flag_matches": true
+    },
+    {
+      "trial": "b",
+      "start": "2026-11-30T13:37:37.2691948Z",
+      "submitted": "2026-11-30T13:48:56.909573+00:00",
+      "seconds": 679.640379,
+      "verified_episodes": 6,
+      "first_flag_matches": true
+    }
+  ]
+}
