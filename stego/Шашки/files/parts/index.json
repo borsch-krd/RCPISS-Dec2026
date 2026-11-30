@@ -1,7 +1,7 @@
 {
   "filename": "\u0428\u0430\u0448\u043a\u0438.zip",
-  "size": 117245061,
-  "sha256": "de44148ca7fc74db7bd7e250882e24a751c04e1352ff5022e6b2c384ac099c7c",
+  "size": 117245064,
+  "sha256": "0df9180c2f6a25ae80ab2a134424513eccf2816652289f613eeed1efc20f1ecc",
   "parts": [
     {
       "filename": "part-001.bin",
@@ -30,8 +30,8 @@
     },
     {
       "filename": "part-006.bin",
-      "size": 12387461,
-      "sha256": "3e6cfefb28b7002967f2098f1f9cbf5648e65ade9750a01d5e7f3bdb92382cfe"
+      "size": 12387464,
+      "sha256": "30b361e6fa366360009bdebd25c638cd3b940e0fb455becbbbaecc4b4585b8ed"
     }
   ]
 }
