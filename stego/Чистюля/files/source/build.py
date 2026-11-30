@@ -50,7 +50,7 @@ def letter_mask(text, font_path, width, height):
 
 def running_water(text, font_path):
     rng = np.random.default_rng(4659)
-    duration = max(7.5, 1.3 + 0.48 * len(text))
+    duration = max(8.5, 1.3 + 0.4 * len(text))
     count = round(duration * RATE)
     t = np.arange(count) / RATE
     noise = rng.normal(size=count)
@@ -100,7 +100,7 @@ def main():
     parser.add_argument("output", type=Path, help="New WAV file to create")
     parser.add_argument("--ending", type=Path, default=Path(__file__).with_name("ending.wav"),
                         help="Room dialogue caught after the fourth key")
-    parser.add_argument("--flag", default="CTF{Gryaznulka_6280}")
+    parser.add_argument("--flag", default="RCPISS{Gryaznulka_6280}")
     parser.add_argument("--font", default="consolab.ttf", help="Bold TrueType font")
     args = parser.parse_args()
     parts = re.fullmatch(r"([^{}\s]+\{[^{}\s]+_)([0-9]{4})\}", args.flag)
