@@ -1,0 +1,38 @@
+ПЕРЕВАЛ-06 / PEREVAL-06
+Визуальные материалы / Visual asset credits
+
+“Executive Sedan”, “Hot Hatchback”, “Luxury SUV” and “Rear-Engine Sports Coupe”
+by vinish.dev (https://vinish.dev/free-3d-models/).
+Source collection: https://vinish.dev/free-3d-models/realistic-cars
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+For this film the meshes were resized, simplified and instanced, the paint,
+lenses and number-plate materials were changed, and the sedan interior and
+steering wheel were adapted for the driver's camera. The dashboard artwork
+was edited to animate the instruments and navigation screen.
+
+Surface photography and HDR environment from Poly Haven, CC0.
+https://polyhaven.com/license
+Sunset over Johannesburg Central: https://polyhaven.com/a/sunset_jhbcentral
+Asphalt 04: https://polyhaven.com/a/asphalt_04
+Concrete Tile Facade: https://polyhaven.com/a/concrete_tile_facade
+Concrete Wall 006: https://polyhaven.com/a/concrete_wall_006
+Dark Brick Wall: https://polyhaven.com/a/dark_brick_wall
+Brown Leather: https://polyhaven.com/a/brown_leather
+
+Architectural PBR materials by ambientCG, CC0.
+https://docs.ambientcg.com/license/
+https://ambientcg.com/view?id=Facade018A
+https://ambientcg.com/view?id=Facade017
+https://ambientcg.com/view?id=Facade006
+https://ambientcg.com/view?id=Facade001
+
+Apartment facade photographs apartments4 and apartments5 from the collection
+“Free Urban Textures: Buildings, Apartments, Shop Fronts” by Scouser, CC0.
+https://opengameart.org/content/free-urban-textures-buildings-apartments-shop-fronts
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The street linden and birch are original generated cutouts made for this
+production with ImageGen (November 2026).
+
+Музыка — Айдамир Мугу, «Чёрные глаза». Фрагмент предоставленной организатором записи.
