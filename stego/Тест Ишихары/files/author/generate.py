@@ -197,7 +197,7 @@ def read_instance(path):
         letters[cell] = card[card["active"]]
         moments.add(frame)
     answer = "".join(letters[cell] for cell in range(10))
-    if data.get("flag") != f"CTF{{{answer}}}":
+    if data.get("flag") != f"RCPISS{{{answer}}}":
         raise ValueError("The flag disagrees with the active columns in the key.")
     return data
 
