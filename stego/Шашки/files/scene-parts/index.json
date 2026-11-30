@@ -1,0 +1,22 @@
+{
+  "filename": "\u0428\u0430\u0448\u043a\u0438.blend",
+  "size": 48647806,
+  "sha256": "00b644c9e838145361052ac00dce660273f5c4bab7e8ad5fe72f0e3fb816ff88",
+  "parts": [
+    {
+      "filename": "part-001.bin",
+      "size": 20971520,
+      "sha256": "a2c966fe7f004211da45c9c2305d4aa90d2ed7013f4adba1f6b9a263b9de53bd"
+    },
+    {
+      "filename": "part-002.bin",
+      "size": 20971520,
+      "sha256": "130d994e2b23ac7d4f1b6a9fc0bb9ecfb04ddf2388c621e1c5a52c8d5c2d4532"
+    },
+    {
+      "filename": "part-003.bin",
+      "size": 6704766,
+      "sha256": "eab7b0199e9d22f0339f1eeb397641bf642289cc0070e1519474f8c3fcdf0968"
+    }
+  ]
+}
