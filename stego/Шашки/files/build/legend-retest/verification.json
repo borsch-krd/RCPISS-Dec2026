@@ -20,5 +20,10 @@
       "verified_episodes": 6,
       "first_flag_matches": true
     }
-  ]
+  ],
+  "tournament_sha256": {
+    "Легенда.txt": "289a32992128dceab8198be3df82be63e014064b75fee9cf500625789e1685e6",
+    "Шашки.mp4": "d2d14b4741a1d4cc59e26386258fcb1e579f7de38229459078b403de7e068759",
+    "Шашки.zip": "0df9180c2f6a25ae80ab2a134424513eccf2816652289f613eeed1efc20f1ecc"
+  }
 }
