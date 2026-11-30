@@ -1,5 +1,6 @@
 {
-  "flag": "CTF{d0d1-8301-5f50-5ad2-f84a-2785}",
+  "flag": "RCPISS{d0d1-8301-5f50-5ad2-f84a-2785}",
+  "original_submission_prefix": "CTF",
   "started_utc": "2026-11-30T13:36:01.1236740Z",
   "submitted_utc": "2026-11-30T13:45:37.718261Z",
   "rows": [
