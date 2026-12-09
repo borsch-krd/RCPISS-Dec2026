@@ -1,0 +1,13 @@
+{
+  "name": "nosql-cinema",
+  "version": "1.0.0",
+  "description": "NoSQL injection - underground cinema login",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^8.4.0"
+  }
+}

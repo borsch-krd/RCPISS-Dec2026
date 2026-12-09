@@ -1,0 +1,8 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        - FLAG=RCPISS{d0ubl3_tr4v3rs4l}
+    ports:
+      - "8080:80"

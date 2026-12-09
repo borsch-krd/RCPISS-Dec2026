@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3001:3000"   # 3000 занят 01-nosql
+    environment:
+      - FLAG=RCPISS{jwt_f0rg3d_4dm1n}

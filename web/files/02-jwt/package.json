@@ -1,0 +1,13 @@
+{
+  "name": "roma-lounge",
+  "version": "1.0.0",
+  "description": "JWT alg:none - Roma's Lounge VIP access",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

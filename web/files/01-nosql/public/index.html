@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кинотеатр «Ночной сеанс»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 50% 20%, #1a0a10, #0d0d0d 60%);
+      color: #e6e6e6;
+      font-family: 'Roboto', Arial, sans-serif;
+      padding: 24px 0;
+      box-sizing: border-box;
+    }
+    .box {
+      background: #161616;
+      border: 1px solid #ff2d55;
+      border-radius: 14px;
+      padding: 40px 36px;
+      width: 420px;
+      box-shadow: 0 0 40px rgba(255, 45, 85, .25);
+    }
+    h1 {
+      margin: 0 0 4px;
+      color: #ff2d55;
+      font-size: 24px;
+      letter-spacing: 2px;
+    }
+    .sub { color: #8a8a8a; font-size: 12px; margin-bottom: 26px; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      background: #0d0d0d;
+      border: 1px solid #333;
+      color: #fff;
+      border-radius: 8px;
+      outline: none;
+      font-family: inherit;
+    }
+    input:focus { border-color: #ff2d55; }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #ff2d55;
+      border: none;
+      color: #fff;
+      font-weight: bold;
+      letter-spacing: 1px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    button:hover { background: #e01e45; }
+    #out { margin-top: 18px; font-size: 14px; white-space: pre-wrap; word-break: break-all; }
+    .flag { color: #4ade80; font-weight: bold; }
+    .err { color: #ff6b6b; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>НОЧНОЙ СЕАНС</h1>
+    <div class="sub">Вход только для сотрудников</div>
+
+    <!--
+      Внутренний API входа:
+        POST /login
+        Content-Type: application/json
+        {"username":"<логин>","password":"<пароль>"}
+
+      Ответ: {"ok":true,...} при успехе, {"ok":false,"error":"..."} при ошибке.
+      Форма ниже шлёт те же поля, что и этот запрос.
+    -->
+
+    <form id="login-form" method="POST" action="/login" autocomplete="off" novalidate>
+      <input id="u" name="username" placeholder="Логин" autocomplete="off">
+      <input id="p" name="password" type="password" placeholder="Пароль" autocomplete="off">
+      <button type="submit">Войти</button>
+    </form>
+    <div id="out"></div>
+  </div>
+  <script>
+    function currentBody() {
+      return JSON.stringify({
+        username: document.getElementById('u').value,
+        password: document.getElementById('p').value
+      });
+    }
+
+    // При открытии страницы сразу уходит служебный POST /login:
+    // приложение проверяет, жив ли бэкенд. Благодаря этому в Burp
+    // сразу появляется запись POST /login, ещё до ввода данных.
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: 'probe', password: 'probe' })
+        });
+      } catch (e) {}
+    });
+
+    // Форма настоящая: Enter и кнопка отправляют POST /login.
+    // JS перехватывает submit и шлёт тот же запрос как JSON.
+    document.getElementById('login-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      try {
+        const res = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: currentBody()
+        });
+        const text = await res.text();
+
+        let data = {};
+        try { data = JSON.parse(text); } catch (e) {}
+
+        const out = document.getElementById('out');
+        if (data.flag) {
+          out.innerHTML = '<span class="flag">' + data.flag + '</span>';
+        } else if (data.error) {
+          out.innerHTML = '<span class="err">' + data.error + '</span>';
+        } else if (data.message) {
+          out.textContent = data.message;
+        }
+      } catch (e) {
+        document.getElementById('out').textContent = 'Ошибка соединения';
+      }
+    });
+  </script>
+</body>
+</html>
