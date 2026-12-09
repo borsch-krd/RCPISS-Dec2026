@@ -1,0 +1,8 @@
+[calibration]
+start = 1
+text = AZOV2026
+tape = 68 f9 1b 51 ed b0 53 82
+
+[finish]
+start = 6
+tape = d2 22 e4 60 f0 07 7c ba e9 06 dc 5d fc 3c 68 b3 e5 12 eb 18 c0 63 63 a2
