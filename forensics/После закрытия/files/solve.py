@@ -145,7 +145,7 @@ def solve(folder, out):
     content = '\n'.join((p.extract_text() for p in PdfReader(io.BytesIO(pdf)).pages))
     operator = re.search('Оператор\\s+([A-Za-z0-9]+)', content).group(1).lower()
     digest = hashlib.sha256(pdf).hexdigest()
-    flag = f'kray{{047_{operator}_{digest[:12]}}}'
+    flag = f'RCPISS{{047_{operator}_{digest[:12]}}}'
     (out / 'receipt.pdf').write_bytes(pdf)
     (out / 'capsule.json').write_bytes(raw)
     (out / 'receipt.txt').write_text(content, encoding='utf-8')
