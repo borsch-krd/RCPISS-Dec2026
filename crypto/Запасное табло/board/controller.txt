@@ -1,0 +1,3 @@
+demo_display=1234/5678
+demo_wire=37154826
+final_wire=P{tb_a2.RSernvi}Iso_sz9.CSk_ay_.
