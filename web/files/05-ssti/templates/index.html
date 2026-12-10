@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Момент — соберите открытку за минуту{% endblock %}
+
+{% block content %}
+<section class="hero wrap">
+  <div class="hero-copy">
+    <p class="kicker"><span></span>Студия открыток</p>
+    <h1>Слова, которые<br>хочется сохранить</h1>
+    <p class="lead">
+      Не просто «с днём рождения» из мессенджера. Соберите открытку вручную:
+      выберите настроение, напишите то, что действительно важно, и отправьте
+      ссылкой.
+    </p>
+    <ul class="hero-points">
+      <li><strong>Готовая открытка.</strong> Нажмите кнопку — сервер соберёт её и покажет.</li>
+      <li><strong>Три настроения.</strong> Полночь, закат или изумруд — под повод и человека.</li>
+      <li><strong>Без регистрации.</strong> Достаточно имени и нескольких тёплых слов.</li>
+    </ul>
+  </div>
+
+  <div class="hero-stamp" aria-hidden="true">
+    <div class="stamp-ring">
+      <span>сделано</span>
+      <span class="stamp-star">✦</span>
+      <span>с вниманием</span>
+    </div>
+  </div>
+</section>
+
+<section class="studio wrap">
+  <form class="panel composer" id="cardForm" method="POST" action="/preview" autocomplete="off">
+    <div class="panel-head">
+      <h2>Собрать открытку</h2>
+      <span class="panel-badge">шаг 1 из 1</span>
+    </div>
+
+    <label class="field">
+      <span class="field-label">Имя получателя</span>
+      <input type="text" name="name" id="name" maxlength="200" placeholder="Например, Аня" required>
+    </label>
+
+    <div class="field-row">
+      <label class="field">
+        <span class="field-label">Повод</span>
+        <select name="occasion" id="occasion">
+          {% for key, meta in occasions.items() %}
+          <option value="{{ key }}">{{ meta.icon }} {{ meta.label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+
+    <label class="field">
+      <span class="field-label">Текст поздравления</span>
+      <textarea name="message" id="message" rows="4" maxlength="2000" placeholder="Напишите несколько тёплых слов…"></textarea>
+      <span class="field-counter"><span id="counter">0</span> / 2000</span>
+    </label>
+
+    <fieldset class="field styles-field">
+      <legend class="field-label">Оформление</legend>
+      <div class="style-grid">
+        {% for key, meta in styles.items() %}
+        <label class="style-card style-card--{{ key }}">
+          <input type="radio" name="style" value="{{ key }}" {{ 'checked' if loop.first else '' }}>
+          <span class="style-swatch" aria-hidden="true"></span>
+          <span class="style-name">{{ meta.label }}</span>
+          <span class="style-hint">{{ meta.hint }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <button class="btn btn-primary" type="submit">
+      Открыть открытку
+      <span aria-hidden="true">→</span>
+    </button>
+    <p class="form-note">
+      Открытка собирается на сервере после нажатия кнопки.
+    </p>
+  </form>
+
+  <div class="panel stage">
+    <div class="stage-head">
+      <h2>Пример открытки</h2>
+      <span class="panel-badge">пример</span>
+    </div>
+    <div class="stage-body">
+      <div id="preview" class="stage-preview">{{ demo|safe }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="strip wrap">
+  <article class="strip-card">
+    <span class="strip-icon" aria-hidden="true">✎</span>
+    <h3>Пишите по-своему</h3>
+    <p>Без готовых фраз и шаблонных поздравлений. Только ваш текст и ваш повод.</p>
+  </article>
+  <article class="strip-card">
+    <span class="strip-icon" aria-hidden="true">✦</span>
+    <h3>Три настроения</h3>
+    <p>Полночь для важных слов, закат для тёплых, изумруд для спокойных.</p>
+  </article>
+  <article class="strip-card">
+    <span class="strip-icon" aria-hidden="true">↗</span>
+    <h3>Отправьте ссылкой</h3>
+    <p>Достаточно поделиться адресом открытки — получателю не нужен аккаунт.</p>
+  </article>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      - FLAG=RCPISS{bl1nd_ssrf_r3d1r3ct_ch41n}

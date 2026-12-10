@@ -1,0 +1,14 @@
+{
+  "name": "vpnhook",
+  "version": "1.0.0",
+  "description": "VPNhook — VPN endpoint testing & link tracking, blind SSRF via redirect-chain leak",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.6",
+    "express": "^4.19.2",
+    "got": "^11.8.6"
+  }
+}

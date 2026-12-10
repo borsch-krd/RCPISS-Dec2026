@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Момент — ваша открытка{% endblock %}
+
+{% block content %}
+<section class="preview-page wrap">
+  <div class="preview-toolbar">
+    <a class="btn btn-ghost" href="/"><span aria-hidden="true">←</span> Создать ещё</a>
+    <span class="preview-caption">
+      {{ occasions[occasion].icon }} {{ occasions[occasion].label }} · {{ styles[style].label }}
+    </span>
+  </div>
+
+  <div class="preview-frame">
+    {% if card %}
+      {{ card|safe }}
+    {% else %}
+      <div class="card-error">
+        <h2>Не получилось собрать открытку</h2>
+        <p>Проверьте имя и текст поздравления и попробуйте снова.</p>
+        <a class="btn btn-primary" href="/">Вернуться в мастерскую</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <p class="preview-hint">Ссылка на эту открытку уже готова — её можно скопировать из адресной строки.</p>
+</section>
+{% endblock %}

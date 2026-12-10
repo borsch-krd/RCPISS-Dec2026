@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Момент — персональные открытки{% endblock %}</title>
+  <meta name="description" content="Момент — студия персональных открыток. Соберите открытку, которую захочется сохранить.">
+  <!-- Шаблонизатор: Jinja2 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="page page--{{ active|default('') }}">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Момент — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4.5" y="7.5" width="23" height="17" rx="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M4.5 12.5h23" stroke="currentColor" stroke-width="2"/>
+            <path d="M11 20.5h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24.5" cy="6.5" r="4.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">Момент</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="/" class="{{ 'is-active' if active == 'create' else '' }}">Создать</a>
+        <a href="/gallery" class="{{ 'is-active' if active == 'gallery' else '' }}">Галерея</a>
+        <a href="/about" class="{{ 'is-active' if active == 'about' else '' }}">О сервисе</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark--small" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4.5" y="7.5" width="23" height="17" rx="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M4.5 12.5h23" stroke="currentColor" stroke-width="2"/>
+            <path d="M11 20.5h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24.5" cy="6.5" r="4.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Момент · персональные открытки</span>
+      </div>
+      <div class="footer-links">
+        <a href="/gallery">Галерея</a>
+        <a href="/about">О сервисе</a>
+        <span>© 2025 Момент</span>
+      </div>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

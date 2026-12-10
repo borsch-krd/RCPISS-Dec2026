@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Момент — галерея открыток{% endblock %}
+
+{% block content %}
+<section class="page-head wrap">
+  <p class="kicker"><span></span>Галерея</p>
+  <h1>Открытки, которые уже отправили</h1>
+  <p class="lead lead--narrow">Несколько примеров из нашей мастерской. Выберите настроение — и соберите свою.</p>
+</section>
+
+<section class="gallery wrap">
+  {% for card in cards %}
+  <div class="gallery-item">
+    {{ card|safe }}
+  </div>
+  {% endfor %}
+</section>
+
+<section class="cta wrap">
+  <div class="cta-inner">
+    <div>
+      <h2>Хотите так же?</h2>
+      <p>Соберите открытку за пару минут — без регистрации и лишних шагов.</p>
+    </div>
+    <a class="btn btn-primary" href="/">Создать открытку <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endblock %}
