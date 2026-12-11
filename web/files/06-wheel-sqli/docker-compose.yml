@@ -1,0 +1,8 @@
+services:
+  app:
+    build:
+      context: .
+      args:
+        - FLAG=RCPISS{f0rtun3_pr3d1ct10n_2nd_0rd3r_sql1}
+    ports:
+      - "3002:3002"

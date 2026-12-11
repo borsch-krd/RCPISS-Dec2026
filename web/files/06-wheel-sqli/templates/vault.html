@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Хранилище — Колесо Фортуны{% endblock %}
+
+{% block content %}
+<section class="vault-hero">
+  <p class="eyebrow">Призовой фонд</p>
+  <h1>Хранилище</h1>
+  <p class="lead">
+    Доступ открывается токеном с колеса. Внутри — промокод на приз.
+  </p>
+</section>
+
+{% if not unlocked %}
+<section class="panel narrow">
+  <h2>Доступ по токену</h2>
+  <p class="muted">Введите токен, который выиграли на колесе.</p>
+
+  {% if error %}
+  <div class="alert error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" action="/vault/unlock" class="stack">
+    <label for="token">Токен</label>
+    <input
+      id="token"
+      name="token"
+      type="text"
+      maxlength="16"
+      autocomplete="off"
+      autocapitalize="characters"
+      spellcheck="false"
+      placeholder="16 символов"
+      required
+    >
+    <button type="submit" class="button">Открыть хранилище</button>
+  </form>
+</section>
+{% else %}
+<section class="panel narrow">
+  <h2>Промокод</h2>
+  <p class="muted">Введите промокод, чтобы получить приз.</p>
+
+  {% if error %}
+  <div class="alert error">{{ error }}</div>
+  {% endif %}
+
+  {% if promo %}
+  <div class="stored-code">
+    <span>Сохранённый промокод:</span>
+    <code>{{ promo }}</code>
+  </div>
+
+  <div class="stored-code">
+    <span>Результат проверки:</span>
+    <code>{{ status }}</code>
+  </div>
+
+  {% if status == 'gold' %}
+  <div class="alert success">Промокод подтверждён. Ваш приз:</div>
+  <pre class="flag">{{ flag }}</pre>
+  {% elif status == 'pending' %}
+  <div class="alert">Промокод не активирован.</div>
+  {% elif status == 'error' %}
+  <div class="alert error">Не удалось проверить промокод.</div>
+  {% else %}
+  <div class="alert">Промокод не найден.</div>
+  {% endif %}
+  {% endif %}
+
+  <form method="post" action="/vault/promo" class="stack">
+    <label for="code">Новый промокод</label>
+    <input
+      id="code"
+      name="code"
+      type="text"
+      maxlength="128"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Например, FORTUNE-2026"
+      required
+    >
+    <button type="submit" class="button">Сохранить и проверить</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

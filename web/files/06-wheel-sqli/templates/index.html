@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Колесо Фортуны — испытай удачу{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Ежедневный розыгрыш</p>
+    <h1>Крути колесо.<br><span>Забирай приз.</span></h1>
+    <p class="lead">
+      Восемь секторов, один джекпот. Соберите серию из 10 попаданий в сектор 7 —
+      и получите токен в хранилище.
+    </p>
+
+    <div class="controls">
+      <div class="control">
+        <label for="bet">Ваша ставка</label>
+        <select id="bet" name="bet">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+        </select>
+      </div>
+      <button id="spinBtn" type="button" class="button">Крутить</button>
+    </div>
+
+    <div id="result" class="result" aria-live="polite">
+      Выберите ставку и испытайте удачу.
+    </div>
+
+    <div class="streak" id="streakPanel">
+      Серия: <strong id="streakValue">0</strong> / 10
+    </div>
+
+    <div class="rules">
+      <span><strong>7</strong> — джекпот</span>
+      <span><strong>10</strong> подряд — токен</span>
+    </div>
+  </div>
+
+  <div class="wheel-wrap">
+    <div class="pointer" aria-hidden="true"></div>
+    <div id="wheel" class="wheel">
+      <div id="wheelLabels" class="wheel-labels" aria-hidden="true"></div>
+    </div>
+    <div class="wheel-center" aria-hidden="true">7</div>
+  </div>
+</section>
+
+<section id="tokenPanel" class="panel token-panel hidden">
+  <div class="panel-head">
+    <h2>Ваш токен</h2>
+    <span class="badge">Джекпот</span>
+  </div>
+  <p class="muted">Сохраните токен — он понадобится для входа в хранилище.</p>
+  <div class="token-row">
+    <code id="tokenValue" class="token-value"></code>
+    <button id="copyToken" type="button" class="ghost-button">Копировать</button>
+  </div>
+  <a class="button button-wide" href="/vault">Перейти в хранилище</a>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>История спинов</h2>
+    <span id="spinCount" class="counter">0</span>
+  </div>
+  <div class="table-wrap">
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Ставка</th>
+          <th>Сектор</th>
+          <th>Серия</th>
+          <th>Результат</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody">
+        <tr><td colspan="5" class="empty">Пока пусто</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/wheel.js') }}"></script>
+{% endblock %}
