@@ -1,6 +1,6 @@
 # Новогодний каскад
 
-**Категория:** Reverse / Web · **Сложность:** Medium · **Флаг:** `RCPISS{styl3_sh33t_s0ul_C4SC4D3S}`
+**Категория:** Reverse / Web · **Сложность:** Hard · **Флаг:** `RCPISS{styl3_sh33t_s0ul_C4SC4D3S}`
 
 ## Задание
 

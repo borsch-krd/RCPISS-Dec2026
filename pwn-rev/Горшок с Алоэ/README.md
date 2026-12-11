@@ -10,7 +10,7 @@
 
 Формат флага — `RCPISS{...}`.
 
-Файл для игрока — `gorshok.wav`.
+Файл для игрока — [pwn-rev.zip](pwn-rev.zip) (внутри `борда/aloe-uplink.zip` → `gorshok.wav`).
 
 ## Для организатора
 
