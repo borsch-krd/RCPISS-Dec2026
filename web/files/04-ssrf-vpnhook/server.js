@@ -82,20 +82,6 @@ function fmtDate(d) {
   return iso.slice(0, 10) + ' ' + iso.slice(11, 19);
 }
 
-function statusClass(status) {
-  if (status === 'Success') return 'bg-success';
-  if (status === 'Timeout') return 'bg-warning text-dark';
-  return 'bg-danger';
-}
-
-const STATUS_LABELS = {
-  Success: 'Успех',
-  Failed: 'Ошибка',
-  Timeout: 'Таймаут',
-};
-
-const statusLabel = (value) => STATUS_LABELS[value] || value;
-
 const EVENT_LABELS = {
   all: 'Все проверки',
   handshake: 'Рукопожатие',
@@ -113,19 +99,6 @@ const eventLabel = (value) => EVENT_LABELS[value] || value;
 
 const sessions = new Map(); // sid -> { email, createdAt }
 const USERS = new Map(); // email -> user
-
-function seedUser(name, email, password, apiKey, createdAt, userId) {
-  USERS.set(email, { name, email, password, apiKey, createdAt, userId });
-}
-
-seedUser(
-  'Тестовый пользователь',
-  'user@test.com',
-  'password123',
-  'whf_fb0394c8a7d84a82afc9bdcfdf014864',
-  '2026-12-03 22:14:45',
-  '17a54606-6a4e-4f4c-9f8a-2a0f4b8c3d21'
-);
 
 function currentUser(req) {
   const sid = req.cookies && req.cookies['connect.sid'];
@@ -153,9 +126,8 @@ function requireApi(req, res, next) {
 /*  Seed data (matches the reference app)                             */
 /* ------------------------------------------------------------------ */
 
-let webhooks = [
+const STARTER_WEBHOOKS = [
   {
-    id: '079cdfcf-3bba-4b6c-a7b5-7eb5317cd0ea',
     name: 'Frankfurt Gateway',
     url: 'https://vpn-fra.example.net/hooks/status',
     event_type: 'handshake',
@@ -164,7 +136,6 @@ let webhooks = [
     created: '2026-11-28 22:14:45',
   },
   {
-    id: '74511c73-2ca4-41a8-938d-1d3a2892613e',
     name: 'Backup Tunnel',
     url: 'https://vpn-backup.internal-tools.example.com/notify',
     event_type: 'tunnel',
@@ -173,7 +144,6 @@ let webhooks = [
     created: '2026-11-27 22:14:45',
   },
   {
-    id: '383040e6-349f-4c40-9a3e-aed59937f194',
     name: 'Amsterdam Relay',
     url: 'https://relay.ams.example.net/hooks/vpn',
     event_type: 'all',
@@ -182,7 +152,6 @@ let webhooks = [
     created: '2026-11-26 22:14:45',
   },
   {
-    id: '926944ac-2f51-4fb5-aef4-60ddd1bdfe1d',
     name: 'WireGuard Node',
     url: 'https://wg-node-01.example.com/api/events',
     event_type: 'error',
@@ -192,18 +161,14 @@ let webhooks = [
   },
 ];
 
-let links = [
+const STARTER_LINKS = [
   {
-    id: 'trk_cf74ed61',
-    dbId: '4042fe53-3e54-4e1a-8060-efed226b2e3a',
     name: 'Kill-switch Guide',
     destination: 'https://vpnhook.io/guides/kill-switch',
     clicks: 66,
     created: '2026-11-28 22:14:45',
   },
   {
-    id: 'trk_39d8ac18',
-    dbId: '9b49123d-afb1-40b3-9858-ab86848ad230',
     name: 'Partner Program',
     destination: 'https://partners.vpnhook.io/apply',
     clicks: 27,
@@ -211,16 +176,14 @@ let links = [
   },
 ];
 
-let templates = [
+const STARTER_TEMPLATES = [
   {
-    id: '5c54e7e9-3680-482f-a9ae-f468d3ca0a76',
     name: 'Handshake Event',
     content_type: 'application/json',
     body: '{\n  "event": "vpn.{{action}}",\n  "peer": {\n    "id": "{{peer_id}}",\n    "ip": "{{peer_ip}}"\n  },\n  "tunnel": "{{tunnel_name}}",\n  "occurred_at": "{{timestamp}}"\n}',
     updated: '2026-12-04 22:14:45',
   },
   {
-    id: '3e594aa9-bb97-43c3-9581-7e6babb77f6e',
     name: 'Tunnel Health Check',
     content_type: 'application/json',
     body: '{\n  "check": "tunnel",\n  "status": "{{status}}",\n  "latency_ms": "{{latency_ms}}",\n  "packet_loss": "{{packet_loss}}",\n  "checked_at": "{{timestamp}}"\n}',
@@ -228,50 +191,25 @@ let templates = [
   },
 ];
 
-const DELIVERY_SEED = [
-  ['Frankfurt Gateway', 'https://vpn-fra.example.net/hooks/status', 'Success', 200, 446, 0, '2026-12-06 19:14:45'],
-  ['Amsterdam Relay', 'https://relay.ams.example.net/hooks/vpn', 'Failed', 500, 523, 1, '2026-12-06 00:14:45'],
-  ['Backup Tunnel', 'https://vpn-backup.internal-tools.example.com/notify', 'Success', 201, 253, 0, '2026-12-05 18:14:45'],
-  ['Amsterdam Relay', 'https://relay.ams.example.net/hooks/vpn', 'Success', 200, 430, 0, '2026-12-04 18:14:45'],
-  ['WireGuard Node', 'https://wg-node-01.example.com/api/events', 'Success', 200, 259, 0, '2026-12-04 16:14:45'],
-  ['Frankfurt Gateway', 'https://vpn-fra.example.net/hooks/status', 'Timeout', 0, 8000, 0, '2026-12-04 12:14:45'],
-  ['WireGuard Node', 'https://wg-node-01.example.com/api/events', 'Success', 200, 135, 0, '2026-12-03 20:14:45'],
-  ['WireGuard Node', 'https://wg-node-01.example.com/api/events', 'Success', 202, 98, 0, '2026-12-03 20:14:45'],
-  ['Backup Tunnel', 'https://vpn-backup.internal-tools.example.com/notify', 'Success', 200, 88, 0, '2026-12-03 19:14:45'],
-  ['Amsterdam Relay', 'https://relay.ams.example.net/hooks/vpn', 'Timeout', 0, 8000, 0, '2026-12-03 10:14:45'],
-  ['Backup Tunnel', 'https://vpn-backup.internal-tools.example.com/notify', 'Success', 200, 295, 0, '2026-12-03 06:14:45'],
-  ['Frankfurt Gateway', 'https://vpn-fra.example.net/hooks/status', 'Success', 200, 540, 0, '2026-12-02 12:14:45'],
-  ['WireGuard Node', 'https://wg-node-01.example.com/api/events', 'Success', 200, 405, 0, '2026-12-02 02:14:45'],
-  ['Amsterdam Relay', 'https://relay.ams.example.net/hooks/vpn', 'Success', 200, 388, 0, '2026-12-01 21:14:45'],
-  ['Backup Tunnel', 'https://vpn-backup.internal-tools.example.com/notify', 'Success', 200, 412, 0, '2026-11-30 23:14:45'],
-  ['Backup Tunnel', 'https://vpn-backup.internal-tools.example.com/notify', 'Success', 202, 273, 0, '2026-11-30 21:14:45'],
-  ['Frankfurt Gateway', 'https://vpn-fra.example.net/hooks/status', 'Failed', 500, 530, 1, '2026-11-30 15:14:45'],
-  ['Frankfurt Gateway', 'https://vpn-fra.example.net/hooks/status', 'Success', 200, 345, 0, '2026-11-30 13:14:45'],
-  ['WireGuard Node', 'https://wg-node-01.example.com/api/events', 'Success', 201, 51, 0, '2026-11-30 06:14:45'],
-  ['Amsterdam Relay', 'https://relay.ams.example.net/hooks/vpn', 'Success', 200, 389, 0, '2026-11-30 01:14:45'],
-];
+let webhooks = [];
+let links = [];
+let templates = [];
 
-let deliveries = DELIVERY_SEED.map(([webhook, url, status, code, ms, retries, ts]) => ({
-  webhook,
-  url,
-  status,
-  code,
-  ms,
-  retries,
-  ts,
-}));
-
-function addDelivery(webhook, url, status, code, ms, retries = 0) {
-  deliveries.unshift({
-    webhook,
-    url,
-    status,
-    code,
-    ms,
-    retries,
-    ts: fmtDate(),
+function seedStarterData(userId) {
+  STARTER_WEBHOOKS.forEach((item) => {
+    webhooks.unshift({ ...item, id: crypto.randomUUID(), ownerId: userId });
   });
-  if (deliveries.length > 500) deliveries.pop();
+  STARTER_LINKS.forEach((item) => {
+    links.unshift({
+      ...item,
+      id: 'trk_' + rand(4),
+      dbId: crypto.randomUUID(),
+      ownerId: userId,
+    });
+  });
+  STARTER_TEMPLATES.forEach((item) => {
+    templates.unshift({ ...item, id: crypto.randomUUID(), ownerId: userId });
+  });
 }
 
 /* ------------------------------------------------------------------ */
@@ -303,7 +241,6 @@ function navItems(active) {
     ['dashboard', '/', 'bi-speedometer2', 'Главная'],
     ['webhooks', '/webhooks', 'bi-broadcast', 'Эндпоинты'],
     ['links', '/links', 'bi-link-45deg', 'Ссылки'],
-    ['deliveries', '/deliveries', 'bi-journal-text', 'Журнал тестов'],
     ['templates', '/templates', 'bi-file-earmark-code', 'Шаблоны'],
   ];
   return items
@@ -525,6 +462,7 @@ app.post('/register', (req, res) => {
     userId: crypto.randomUUID(),
   };
   USERS.set(email, user);
+  seedStarterData(user.userId);
 
   const sid = rand(24);
   sessions.set(sid, { email, createdAt: Date.now() });
@@ -549,25 +487,12 @@ app.get('/logout', (req, res) => {
 
 app.get('/', requirePage, (req, res) => {
   const user = req.user;
-  const activeWebhooks = webhooks.length;
-  const successful = deliveries.filter((d) => d.status === 'Success').length;
-  const failed = deliveries.filter((d) => d.status === 'Failed' || d.status === 'Timeout').length;
-  const recent = deliveries.slice(0, 10);
+  const myWebhooks = webhooks.filter((w) => w.ownerId === user.userId);
+  const myLinks = links.filter((l) => l.ownerId === user.userId);
+  const activeWebhooks = myWebhooks.filter((w) => w.status === 'active').length;
+  const templatesCount = templates.filter((t) => t.ownerId === user.userId).length;
 
-  const rows = recent
-    .map(
-      (d) => `
-              <tr>
-                <td>${esc(d.webhook)}</td>
-                <td><span class="badge ${statusClass(d.status)}">${esc(statusLabel(d.status))}</span></td>
-                <td><code>${d.code}</code></td>
-                <td>${d.ms}ms</td>
-                <td class="text-muted small">${esc(d.ts)}</td>
-              </tr>`
-    )
-    .join('');
-
-  const recentLinks = links
+  const recentLinks = myLinks
     .map(
       (l) => `
           <li class="list-group-item bg-transparent border-forge-accent d-flex justify-content-between align-items-center">
@@ -593,7 +518,7 @@ app.get('/', requirePage, (req, res) => {
 </div>
 
 <div class="row g-3 mb-4">
-  <div class="col-md-3">
+  <div class="col-md-4">
     <div class="card bg-forge-card border-forge-accent h-100">
       <div class="card-body">
         <div class="d-flex justify-content-between">
@@ -606,41 +531,28 @@ app.get('/', requirePage, (req, res) => {
       </div>
     </div>
   </div>
-  <div class="col-md-3">
+  <div class="col-md-4">
     <div class="card bg-forge-card border-forge-accent h-100">
       <div class="card-body">
         <div class="d-flex justify-content-between">
           <div>
             <p class="text-muted mb-1 small">Отслеживаемые ссылки</p>
-            <h3 class="mb-0">${links.length}</h3>
+            <h3 class="mb-0">${myLinks.length}</h3>
           </div>
           <div class="text-info fs-3"><i class="bi bi-link-45deg"></i></div>
         </div>
       </div>
     </div>
   </div>
-  <div class="col-md-3">
+  <div class="col-md-4">
     <div class="card bg-forge-card border-forge-accent h-100">
       <div class="card-body">
         <div class="d-flex justify-content-between">
           <div>
-            <p class="text-muted mb-1 small">Успешные тесты</p>
-            <h3 class="mb-0 text-success">${successful}</h3>
+            <p class="text-muted mb-1 small">Шаблоны</p>
+            <h3 class="mb-0">${templatesCount}</h3>
           </div>
-          <div class="text-success fs-3"><i class="bi bi-check-circle"></i></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-3">
-    <div class="card bg-forge-card border-forge-accent h-100">
-      <div class="card-body">
-        <div class="d-flex justify-content-between">
-          <div>
-            <p class="text-muted mb-1 small">Неудачные тесты</p>
-            <h3 class="mb-0 text-danger">${failed}</h3>
-          </div>
-          <div class="text-danger fs-3"><i class="bi bi-exclamation-triangle"></i></div>
+          <div class="text-warning fs-3"><i class="bi bi-file-earmark-code"></i></div>
         </div>
       </div>
     </div>
@@ -651,31 +563,6 @@ app.get('/', requirePage, (req, res) => {
   <div class="col-lg-8">
     <div class="card bg-forge-card border-forge-accent">
       <div class="card-header bg-transparent border-forge-accent d-flex justify-content-between align-items-center">
-        <h6 class="mb-0"><i class="bi bi-clock-history me-2"></i>Последние тесты</h6>
-        <a href="/deliveries" class="btn btn-sm btn-outline-light">Все</a>
-      </div>
-      <div class="card-body p-0">
-        <div class="table-responsive">
-          <table class="table table-dark table-hover mb-0">
-            <thead>
-              <tr>
-                <th>Эндпоинт</th>
-                <th>Статус</th>
-                <th>Код</th>
-                <th>Время ответа</th>
-                <th>Время</th>
-              </tr>
-            </thead>
-            <tbody>${rows}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-lg-4">
-    <div class="card bg-forge-card border-forge-accent">
-      <div class="card-header bg-transparent border-forge-accent d-flex justify-content-between align-items-center">
         <h6 class="mb-0"><i class="bi bi-link-45deg me-2"></i>Последние ссылки</h6>
         <a href="/links" class="btn btn-sm btn-outline-light">Все</a>
       </div>
@@ -684,8 +571,9 @@ app.get('/', requirePage, (req, res) => {
         </ul>
       </div>
     </div>
-
-    <div class="card bg-forge-card border-forge-accent mt-3">
+  </div>
+  <div class="col-lg-4">
+    <div class="card bg-forge-card border-forge-accent">
       <div class="card-header bg-transparent border-forge-accent">
         <h6 class="mb-0"><i class="bi bi-key me-2"></i>Быстрый доступ</h6>
       </div>
@@ -710,7 +598,8 @@ app.get('/', requirePage, (req, res) => {
 
 app.get('/webhooks', requirePage, (req, res) => {
   const user = req.user;
-  const rows = webhooks
+  const myWebhooks = webhooks.filter((w) => w.ownerId === user.userId);
+  const rows = myWebhooks
     .map(
       (w) => `
           <tr>
@@ -847,7 +736,8 @@ app.get('/webhooks', requirePage, (req, res) => {
 
 app.get('/links', requirePage, (req, res) => {
   const user = req.user;
-  const rows = links
+  const myLinks = links.filter((l) => l.ownerId === user.userId);
+  const rows = myLinks
     .map(
       (l) => `
           <tr>
@@ -960,125 +850,13 @@ app.get('/links', requirePage, (req, res) => {
 });
 
 /* ------------------------------------------------------------------ */
-/*  Delivery Logs page                                                */
-/* ------------------------------------------------------------------ */
-
-app.get('/deliveries', requirePage, (req, res) => {
-  const user = req.user;
-  const search = String(req.query.search || '');
-  const statusFilter = String(req.query.status || '');
-  const pageSize = 10;
-
-  const q = search.trim().toLowerCase();
-  const filtered = deliveries.filter((d) => {
-    const matchSearch = !q || d.webhook.toLowerCase().includes(q) || d.url.toLowerCase().includes(q);
-    const matchStatus = !statusFilter || d.status.toLowerCase() === statusFilter.toLowerCase();
-    return matchSearch && matchStatus;
-  });
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-  let page = parseInt(req.query.page, 10);
-  if (!Number.isFinite(page) || page < 1) page = 1;
-  if (page > totalPages) page = totalPages;
-  const pageRows = filtered.slice((page - 1) * pageSize, page * pageSize);
-
-  const query = (p) =>
-    `/deliveries?page=${p}&search=${encodeURIComponent(search)}&status=${encodeURIComponent(statusFilter)}`;
-
-  const rows = pageRows
-    .map(
-      (d) => `
-          <tr>
-            <td class="fw-medium">${esc(d.webhook)}</td>
-            <td><code class="text-forge-link small">${esc(truncUrl(d.url))}</code></td>
-            <td><span class="badge ${statusClass(d.status)}">${esc(statusLabel(d.status))}</span></td>
-            <td><code>${d.code}</code></td>
-            <td>${d.ms}ms</td>
-            <td>${d.retries}</td>
-            <td class="text-muted small">${esc(d.ts)}</td>
-          </tr>`
-    )
-    .join('');
-
-  let pageItems = '';
-  pageItems += `<li class="page-item${page <= 1 ? ' disabled' : ''}"><a class="page-link bg-forge-card border-forge-accent text-light" href="${query(Math.max(1, page - 1))}">Назад</a></li>`;
-  for (let p = 1; p <= totalPages; p += 1) {
-    pageItems += `<li class="page-item${p === page ? ' active' : ''}"><a class="page-link bg-forge-card border-forge-accent text-light" href="${query(p)}">${p}</a></li>`;
-  }
-  pageItems += `<li class="page-item${page >= totalPages ? ' disabled' : ''}"><a class="page-link bg-forge-card border-forge-accent text-light" href="${query(Math.min(totalPages, page + 1))}">Вперёд</a></li>`;
-
-  const content = `
-<div class="d-flex justify-content-between align-items-center mb-4">
-  <div>
-    <h4 class="mb-1">Журнал тестов</h4>
-    <p class="text-muted mb-0">Попытки проверки эндпоинтов и коды ответов — всего записей: <strong>${filtered.length}</strong></p>
-  </div>
-</div>
-
-<div class="card bg-forge-card border-forge-accent mb-3">
-  <div class="card-body py-2">
-    <form method="GET" action="/deliveries" class="row g-2 align-items-center">
-      <div class="col-md-5">
-        <div class="input-group input-group-sm">
-          <span class="input-group-text bg-forge-input border-forge-accent text-muted"><i class="bi bi-search"></i></span>
-          <input type="text" name="search" class="form-control bg-forge-input border-forge-accent text-light" placeholder="Поиск по URL или имени эндпоинта..." value="${esc(search)}">
-        </div>
-      </div>
-      <div class="col-md-3">
-        <select name="status" class="form-select form-select-sm bg-forge-input border-forge-accent text-light">
-          <option value="">Все статусы</option>
-          <option value="success"${statusFilter === 'success' ? ' selected' : ''}>Успех</option>
-          <option value="failed"${statusFilter === 'failed' ? ' selected' : ''}>Ошибка</option>
-          <option value="timeout"${statusFilter === 'timeout' ? ' selected' : ''}>Таймаут</option>
-        </select>
-      </div>
-      <div class="col-md-2">
-        <button class="btn btn-sm btn-forge-primary w-100" type="submit"><i class="bi bi-funnel me-1"></i>Фильтр</button>
-      </div>
-      <div class="col-md-2">
-        <a href="/deliveries" class="btn btn-sm btn-outline-light w-100">Сбросить</a>
-      </div>
-    </form>
-  </div>
-</div>
-
-<div class="card bg-forge-card border-forge-accent">
-  <div class="card-body p-0">
-    <div class="table-responsive">
-      <table class="table table-dark table-hover mb-0">
-        <thead>
-          <tr>
-            <th>Эндпоинт</th>
-            <th>URL</th>
-            <th>Статус</th>
-            <th>HTTP-код</th>
-            <th>Время ответа</th>
-            <th>Повторы</th>
-            <th>Метка времени</th>
-          </tr>
-        </thead>
-        <tbody>${rows}
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<nav class="mt-3">
-  <ul class="pagination pagination-sm justify-content-center">${pageItems}
-  </ul>
-</nav>`;
-
-  res.type('html').send(shell({ title: 'Журнал тестов', active: 'deliveries', user, content }));
-});
-
-/* ------------------------------------------------------------------ */
 /*  Templates page                                                    */
 /* ------------------------------------------------------------------ */
 
 app.get('/templates', requirePage, (req, res) => {
   const user = req.user;
-  const cards = templates
+  const myTemplates = templates.filter((t) => t.ownerId === user.userId);
+  const cards = myTemplates
     .map(
       (t) => `
   <div class="col-md-6">
@@ -1310,6 +1088,7 @@ app.post('/api/webhooks', requireApi, (req, res) => {
     status: 'active',
     secret: secret || '',
     created: fmtDate(),
+    ownerId: req.user.userId,
   };
   webhooks.unshift(webhook);
   res.json({
@@ -1325,14 +1104,22 @@ app.post('/api/webhooks', requireApi, (req, res) => {
 });
 
 app.put('/api/webhooks/:id/toggle', requireApi, (req, res) => {
-  const webhook = webhooks.find((w) => w.id === req.params.id);
+  const webhook = webhooks.find(
+    (w) => w.id === req.params.id && w.ownerId === req.user.userId
+  );
   if (!webhook) return res.status(404).json({ success: false, error: 'Эндпоинт не найден' });
   webhook.status = webhook.status === 'active' ? 'paused' : 'active';
   res.json({ success: true, status: webhook.status });
 });
 
 app.delete('/api/webhooks/:id', requireApi, (req, res) => {
-  webhooks = webhooks.filter((w) => w.id !== req.params.id);
+  const before = webhooks.length;
+  webhooks = webhooks.filter(
+    (w) => !(w.id === req.params.id && w.ownerId === req.user.userId)
+  );
+  if (webhooks.length === before) {
+    return res.status(404).json({ success: false, error: 'Эндпоинт не найден' });
+  }
   res.json({ success: true });
 });
 
@@ -1366,6 +1153,7 @@ app.post('/api/links', requireApi, (req, res) => {
     destination: String(destination_url),
     clicks: 0,
     created: fmtDate(),
+    ownerId: req.user.userId,
   };
   links.unshift(link);
 
@@ -1377,7 +1165,13 @@ app.post('/api/links', requireApi, (req, res) => {
 });
 
 app.delete('/api/links/:id', requireApi, (req, res) => {
-  links = links.filter((l) => l.dbId !== req.params.id);
+  const before = links.length;
+  links = links.filter(
+    (l) => !(l.dbId === req.params.id && l.ownerId === req.user.userId)
+  );
+  if (links.length === before) {
+    return res.status(404).json({ success: false, error: 'Ссылка не найдена' });
+  }
   res.json({ success: true });
 });
 
@@ -1405,6 +1199,7 @@ app.post('/api/templates', requireApi, (req, res) => {
     content_type: content_type || 'application/json',
     body: String(body),
     updated: fmtDate(),
+    ownerId: req.user.userId,
   };
   templates.unshift(template);
   res.json({
@@ -1414,7 +1209,13 @@ app.post('/api/templates', requireApi, (req, res) => {
 });
 
 app.delete('/api/templates/:id', requireApi, (req, res) => {
-  templates = templates.filter((t) => t.id !== req.params.id);
+  const before = templates.length;
+  templates = templates.filter(
+    (t) => !(t.id === req.params.id && t.ownerId === req.user.userId)
+  );
+  if (templates.length === before) {
+    return res.status(404).json({ success: false, error: 'Шаблон не найден' });
+  }
   res.json({ success: true });
 });
 
@@ -1465,7 +1266,6 @@ async function runWebhookTest(res, url) {
   try {
     const response = await got(url, options);
     const ms = Date.now() - started;
-    addDelivery('Быстрая проверка', url, 'Success', response.statusCode, ms);
     // Blind: only the status code is returned.
     return res.json({
       success: true,
@@ -1488,7 +1288,6 @@ async function runWebhookTest(res, url) {
             timeout: { request: 8000, response: 8000 },
             headers: { 'user-agent': 'VPNhook/2.4.1' },
           });
-          addDelivery('Быстрая проверка', url, 'Failed', 0, Date.now() - started);
           // VULNERABILITY: leaks the full body of the final redirect target.
           return res.status(400).json({
             success: false,
@@ -1502,7 +1301,6 @@ async function runWebhookTest(res, url) {
               'Эндпоинт вернул слишком много редиректов. Отладочная информация приложена для диагностики.',
           });
         } catch (e2) {
-          addDelivery('Быстрая проверка', url, 'Failed', 0, Date.now() - started);
           return res.status(400).json({
             success: false,
             error: 'Слишком много редиректов',
@@ -1519,7 +1317,6 @@ async function runWebhookTest(res, url) {
     }
 
     const code = error.code || error.name || 'REQUEST_FAILED';
-    addDelivery('Быстрая проверка', url, 'Failed', 0, Date.now() - started);
     return res.status(400).json({
       success: false,
       error: code,

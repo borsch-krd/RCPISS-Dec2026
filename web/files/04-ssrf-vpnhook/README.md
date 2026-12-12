@@ -18,13 +18,8 @@ docker run --rm -p 3001:3001 vpnhook
 docker compose up --build
 ```
 
-Демо-доступ:
-
-```
-user@test.com / password123
-```
-
-Также доступна регистрация новых аккаунтов — страница `/register`.
+Регистрация открыта на странице `/register`. При создании аккаунта ему сразу
+выдаются стартовые данные VPN-тематики: 4 эндпоинта, 2 ссылки и 2 шаблона.
 Поля форм входа/регистрации пустые (только placeholder'ы).
 
 ## Порты
@@ -40,10 +35,9 @@ user@test.com / password123
 | GET | `/login`, `/register` | формы входа и регистрации (SSR) |
 | POST | `/login`, `/register` | аутентификация, cookie `connect.sid` |
 | GET | `/logout` | выход |
-| GET | `/` | Главная: статистика, последние тесты и ссылки, API-ключ |
+| GET | `/` | Главная: статистика, последние ссылки, API-ключ |
 | GET | `/webhooks` | VPN-эндпоинты, «Быстрая проверка», модалка добавления |
 | GET | `/links` | трекинг-ссылки, модалка создания, справка |
-| GET | `/deliveries` | Журнал тестов: поиск, фильтр по статусу, пагинация по 10 |
 | GET | `/templates` | шаблоны payload'ов, модалка создания |
 | GET | `/settings` | профиль, API-ключ, уведомления, команда |
 | POST | `/api/webhooks` | добавить эндпоинт |
@@ -62,9 +56,13 @@ user@test.com / password123
 Все API, кроме `/api/track/:id` и `/flag.txt`, требуют авторизации и отвечают
 `{"success":false,"error":"Требуется авторизация"}` с кодом 401.
 
-Seed-данные VPN-тематики: 4 эндпоинта (Frankfurt Gateway, Backup Tunnel,
+Стартовый набор нового аккаунта: 4 эндпоинта (Frankfurt Gateway, Backup Tunnel,
 Amsterdam Relay, WireGuard Node), 2 ссылки (Kill-switch Guide, Partner Program),
-20 записей тестов, 2 payload-шаблона (Handshake Event, Tunnel Health Check).
+2 payload-шаблона (Handshake Event, Tunnel Health Check).
+
+Эндпоинты, ссылки и шаблоны принадлежат создавшему их пользователю: страницы
+разделов и счётчики на главной показывают только записи текущего аккаунта,
+удаление и переключение чужих записей недоступно (404).
 
 ## Уязвимости
 
@@ -108,12 +106,13 @@ res.json({ success: true, status_code: response.statusCode, ... }); // blind
 
 ## Разведка
 
-1. Войти под `user@test.com / password123`.
-2. Раздел **Эндпоинты → Быстрая проверка** позволяет отправить запрос по любому URL.
-   Прямой запрос на `http://localhost:3001/flag.txt` даёт `HTTP 200`, но **тело
-   не возвращается** (blind).
+1. Зарегистрировать аккаунт на `/register` и войти под ним.
+2. Раздел **Эндпоинты → Быстрая проверка** отправляет запрос по любому URL.
+   Запрос на `http://localhost:3001/flag.txt` или `http://127.0.0.1:3001/flag.txt`
+   получает `HTTP 200`, но **тело не возвращается** (blind).
 3. Снаружи `/flag.txt` отдаёт `404`: маршрут отвечает только loopback-запросам.
-   Значит нужен SSRF из самого приложения.
+   Значит нужен SSRF из самого приложения. Оба адреса — `localhost` и
+   `127.0.0.1` — проходят проверку loopback.
 4. Раздел **Ссылки** показывает, что каждая ссылка отдаёт `302` на
    произвольный `destination` — назначение не проверяется.
 
@@ -186,9 +185,10 @@ L6 → L5 → L4 → L3 → L2 → L1 → localhost:3001/flag.txt
 ## Проверка через curl (эквивалент)
 
 ```bash
-# 1) логин, сохранить cookie
-curl -s -c jar.txt -X POST http://localhost:3001/login \
-  -d 'email=user@test.com&password=password123'
+# 1) регистрация нового аккаунта, сохранить cookie
+email="player$(date +%s)@example.com"
+curl -s -c jar.txt -X POST http://localhost:3001/register \
+  -d "name=Player&email=$email&password=pass123&confirmPassword=pass123"
 
 # 2) собрать цепочку из 6 ссылок: L1 -> /flag.txt, L2..L6 -> предыдущая
 # API возвращает относительный путь; для SSRF добавляем http://localhost:3001
