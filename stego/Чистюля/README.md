@@ -2,7 +2,7 @@
 
 Стеганография · лёгкая · @ceeerbeeer
 
-[Легенда](board/Легенда.txt) · [Голосовое](board/nastya.wav)
+[Легенда](files/Легенда.txt) · [Голосовое](files/nastya.wav)
 
 ## Решение
 

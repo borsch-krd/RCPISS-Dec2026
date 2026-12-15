@@ -10,7 +10,7 @@
 
 Формат флага — `RCPISS{...}`.
 
-Файл для игрока — [pwn-rev.zip](pwn-rev.zip) (внутри `борда/Новогодний каскад.zip` → `vm.html` и `LICENSE`).
+Файл для игрока — [pwn-rev.zip](files/pwn-rev.zip) (внутри `борда/Новогодний каскад.zip` → `vm.html` и `LICENSE`).
 
 ## Для организатора
 

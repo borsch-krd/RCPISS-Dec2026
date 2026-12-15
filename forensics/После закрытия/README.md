@@ -8,9 +8,9 @@
 
 Ответ: `RCPISS{047_<operator>_<sha12>}`. `operator` — код оператора из принятой квитанции, строчными латинскими буквами; `sha12` — первые 12 шестнадцатеричных символов SHA-256 исходного PDF, без пересохранения.
 
-**Файлы:** [forensics-medium.zip](board/forensics-medium.zip)
+**Файлы:** [forensics-medium.zip](files/forensics-medium.zip)
 
-**Архив для деплоя:** [forensics.zip](forensics.zip).
+**Архив для деплоя:** [forensics.zip](files/forensics.zip).
 
 ## Решение
 
@@ -20,7 +20,7 @@
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install pycryptodome pypdf
-unzip "board/forensics-medium.zip" -d evidence
+unzip "files/forensics-medium.zip" -d evidence
 mmls evidence/desk.img
 fls -r -p -o 2048 evidence/desk.img
 ```

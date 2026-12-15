@@ -6,9 +6,9 @@
 
 На выставку ушла короткая дорожка из мастерской. В служебной копии звукорежиссёр оставил пометку для сменщика. Архив проекта не сохранился: остались WAV, профиль стойки и несколько записей после прогона. Восстановите пометку.
 
-**Файлы:** [stego-hard.zip](board/stego-hard.zip)
+**Файлы:** [stego-hard.zip](files/stego-hard.zip)
 
-**Архив для деплоя:** [stego.zip](stego.zip).
+**Архив для деплоя:** [stego.zip](files/stego.zip).
 
 ## Решение
 
@@ -18,7 +18,7 @@
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install numpy pillow zxing-cpp
-unzip "board/stego-hard.zip" -d evidence
+unzip "files/stego-hard.zip" -d evidence
 ```
 
 Внутри четыре файла: `atelier-take.wav`, `monitor.ini`, `bench.txt` и `brief.pdf`. WAV — стереозапись на 30 секунд, 48 кГц, 16 бит. Начать удобнее с двух текстовых файлов.

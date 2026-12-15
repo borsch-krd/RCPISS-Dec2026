@@ -9,7 +9,7 @@
 
 Формат флага — `RCPISS{...}` (без пробелов и подчёркиваний).
 
-Файл для игрока — [pwn-rev.zip](pwn-rev.zip) (внутри `борда/dead-air.zip` → `firmware.bin`).
+Файл для игрока — [pwn-rev.zip](files/pwn-rev.zip) (внутри `борда/dead-air.zip` → `firmware.bin`).
 
 ## Для организатора
 
@@ -18,7 +18,7 @@
 **Ход решения.** Raw-дамп прошивки STM32F103 (Cortex-M3), база
 `0x08000000`. В `svc_selftest` таблица `svc_pattern` (offset `0x204`,
 132 события) проигрывает морзянку: 100 мс — точка, 300 мс — тире,
-паузы 100/300/700. Дизасм — Ghidra (`ARM Cortex-M`, base `0x08000000`)
+паузы 100/300/700. Дизасм — Ghidra (`ARM Cortex-M`, base `0x08000000`).
 
 Фейк-флаг `RCPISS{S1L3NTK3Y_R34LLY}` в `strings` и base64 Rick Roll —
 decoys. Настоящий флаг лежит в таймингах, литерала в образе нет.

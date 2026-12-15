@@ -16,16 +16,16 @@
 
 Запиши всю реплику внутри `RCPISS{...}` строчными английскими буквами. Убери знаки препинания и замени пробелы на подчёркивания. Например, «Open it!» даёт `RCPISS{open_it}`.
 
-**Файлы:** [67-king.zip](board/67-king.zip).
+**Файлы:** [67-king.zip](files/67-king.zip).
 
-**Архив для деплоя:** [forensics.zip](forensics.zip).
+**Архив для деплоя:** [forensics.zip](files/forensics.zip).
 
 ## Решение
 
 Распаковываем архив. Внутри только `card.img`, образ карты на 128 МиБ. Все команды ниже запускаются из папки с этим разбором в Linux или WSL:
 
 ```bash
-unzip board/67-king.zip -d evidence
+unzip files/67-king.zip -d evidence
 file evidence/card.img
 fls -r -p evidence/card.img
 ```

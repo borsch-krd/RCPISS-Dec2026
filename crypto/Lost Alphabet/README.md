@@ -1,6 +1,6 @@
 # Lost Alphabet — решение
 
-Флаг `RCPISS{SCRIBES_NEVER_REALLY_VANISH_LXDTVYFONS}`.
+**Флаг:** `RCPISS{SCRIBES_NEVER_REALLY_VANISH_LXDTVYFONS}`.
 
 ## Пробная страница
 
